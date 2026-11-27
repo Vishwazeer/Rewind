@@ -1,0 +1,77 @@
+/* Family tokens (BRAND.md), plus Rewind's own sub-accent: a desaturated amber for
+   "suspicious", kept distinct from warning so caution and danger never blur. */
+:root,
+[data-theme='dark'] {
+  --bg: #0b0d10;
+  --bg-raised: #111418;
+  --bg-sunken: #08090b;
+  --surface: #151a1f;
+  --border: #1f252c;
+  --border-strong: #2a323b;
+  --grid: rgba(255, 255, 255, 0.035);
+  --text: #e6eaee;
+  --text-muted: #9aa4ae;
+  --text-faint: #5f6b76;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --on-accent: #04201c;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --info: #60a5fa;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Rewind sub-tokens */
+  --danger-soft: rgba(248, 113, 113, 0.1);
+  --warning-soft: rgba(251, 191, 36, 0.1);
+  --success-soft: rgba(52, 211, 153, 0.1);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --bg: #f7f8f9;
+  --bg-raised: #ffffff;
+  --bg-sunken: #eef0f2;
+  --surface: #ffffff;
+  --border: #e3e6ea;
+  --border-strong: #cbd1d7;
+  --grid: rgba(0, 0, 0, 0.04);
+  --text: #0e1215;
+  --text-muted: #55606b;
+  --text-faint: #8a949e;
+  --accent: #0d9488;
+  --accent-strong: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --on-accent: #ffffff;
+  --success: #059669;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --info: #2563eb;
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-2: 0 8px 24px rgba(16, 24, 40, 0.1);
+  --danger-soft: rgba(220, 38, 38, 0.07);
+  --warning-soft: rgba(180, 83, 9, 0.08);
+  --success-soft: rgba(5, 150, 105, 0.08);
+  color-scheme: light;
+}

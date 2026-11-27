@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rewind | Ransomware recovery flow</title>
+    <meta name="description" content="Rewind is a guarded ransomware recovery wizard: pick affected systems, choose a clean snapshot, preview changes, restore to a sandbox and confirm by typing the server name." />
+    <meta name="theme-color" content="#0B0D10" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rewind | Ransomware recovery flow" />
+    <meta property="og:description" content="The calm, guarded path back to clean data." />
+    <meta property="og:image" content="https://rewind-vishwajeet.vercel.app/og.svg" />
+    <meta property="og:url" content="https://rewind-vishwajeet.vercel.app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rewind | Ransomware recovery flow" />
+    <meta name="twitter:description" content="The calm, guarded path back to clean data." />
+    <script>
+      try {
+        var t = localStorage.getItem('rewind-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+    <style>
+      html { background: #0B0D10; }
+      html[data-theme='light'] { background: #F7F8F9; }
+      .boot-static { display: grid; place-items: center; min-height: 100vh; }
+      .boot-static svg { color: #2DD4BF; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-static" role="status" aria-label="Loading Rewind">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.13 6.86 A8 8 0 0 0 14.74 4.48" stroke="currentColor" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"/><path d="M12 4 A8 8 0 1 0 18.13 17.14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="18.13" cy="17.14" r="2.6" fill="currentColor"/></svg>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
