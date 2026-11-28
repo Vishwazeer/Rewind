@@ -67,10 +67,12 @@
 
 .hero__visual {
   padding: var(--space-6) var(--space-6) var(--space-4);
-  border: 1px solid var(--border);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  background: var(--bg-raised);
-  box-shadow: var(--shadow-2);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
 
 .hero-tape {
@@ -119,6 +121,9 @@
   }
   .hero-tape__head {
     opacity: 1;
+    animation: none;
+  }
+  .hero[data-enter] .hero__copy > * {
     animation: none;
   }
 }

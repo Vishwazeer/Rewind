@@ -18,7 +18,7 @@ export function ThemeToggle() {
     } catch {
       // Storage can be blocked. The theme still applies for this visit.
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#F7F8F9' : '#0B0D10');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#F5F5F7' : '#0D0F14');
   }, [theme]);
 
   const next = theme === 'dark' ? 'light' : 'dark';

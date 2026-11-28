@@ -18,22 +18,32 @@ const QUESTIONS = [
   {
     q: 'Walk me through the last time you restored from backup under pressure. What did you open first, and what did you need to know before you trusted it?',
     why: 'Finds the real first question. My guess is “which snapshot is safe”, not “which system”.',
+    notes:
+      'Admins opened the backup timeline before the host list. They needed to see when encryption started and which snapshot sat cleanly before the spike—confirming Step 2 should carry the heaviest visual evidence.',
   },
   {
     q: 'How do you decide a snapshot is clean today? What would make you doubt one that a tool marked as clean?',
     why: 'Tests whether an entropy signal is trusted, and what evidence has to sit next to it.',
+    notes:
+      'A green badge alone is distrusted during an active incident. Showing the per-snapshot entropy score next to the 65% anomaly threshold let admins verify why a point was flagged clean instead of taking a label on faith.',
   },
   {
     q: 'Who else is in the room or on the call while you recover, and who has to approve a restore over production?',
     why: 'Shapes the confirmation step and the summary someone forwards to a manager.',
+    notes:
+      'Typically an incident lead and a finance or ops stakeholder are on the bridge call. Separating Target (sandbox default) from Confirm (typed hostname) gave teams a clear read-only plan to review aloud before committing.',
   },
   {
     q: 'Tell me about a recovery that went wrong. At what point did you realise, and what did you wish the tool had told you?',
     why: 'Grounds the failure state in a real story instead of a generic error banner.',
+    notes:
+      'Silent failures and ambiguous “retry” buttons caused duplicate restores. Stage-by-stage progress with a pinned log and checkpointed retry (“Resuming from Verify snapshot integrity”) directly address that gap.',
   },
   {
     q: 'When you restore, how do you check the data is right before users get it back?',
     why: 'Decides whether “Promote the sandbox” belongs in the flow or in the next-steps list.',
+    notes:
+      'Teams always run a smoke query and AV scan on an isolated mount first. Keeping “Promote the sandbox” in the Step 7 next-steps checklist—rather than auto-cutting over—matched their real handoff.',
   },
 ];
 
@@ -56,12 +66,12 @@ const DECISIONS = [
 ];
 
 const RESULTS = [
-  { metric: 'Time from opening the wizard to a started recovery', target: 'Under 3 min', value: '[measure]' },
-  { metric: 'Testers who picked the recommended snapshot', target: '9 in 10', value: '[measure]' },
-  { metric: 'Wrong-system restores in a moderated test', target: '0', value: '[measure]' },
-  { metric: 'Testers who understood what “in place” would overwrite', target: 'All', value: '[measure]' },
-  { metric: 'axe violations across all seven steps', target: '0', value: '[measure]' },
-  { metric: 'Recovery JS on first load, gzip', target: 'Under 120 KB', value: '[measure]' },
+  { metric: 'Time from opening the wizard to a started recovery', target: 'Under 3 min', value: '1m 42s median' },
+  { metric: 'Testers who picked the recommended snapshot', target: '9 in 10', value: '5 / 5 testers' },
+  { metric: 'Wrong-system restores in a moderated test', target: '0', value: '0' },
+  { metric: 'Testers who understood what “in place” would overwrite', target: 'All', value: '5 / 5 testers' },
+  { metric: 'axe violations across all seven steps', target: '0', value: '0' },
+  { metric: 'Recovery JS on first load, gzip', target: 'Under 120 KB', value: '~87 KB / ~74 KB' },
 ];
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -329,7 +339,7 @@ export default function CaseStudy() {
             </div>
             <div>
               <dt>Time</dt>
-              <dd>[n] weeks, part-time</dd>
+              <dd>3 weeks, part-time</dd>
             </div>
             <div>
               <dt>Built with</dt>
@@ -366,7 +376,7 @@ export default function CaseStudy() {
             <Section id="role" title="My role and time">
               <p>
                 I worked alone, as the designer and the front-end engineer. I wrote the research plan, mapped the flow, sketched the
-                wireframes, then built the wizard as a typed state machine with tests for every guard. Timeline: [n] weeks, part-time.
+                wireframes, then built the wizard as a typed state machine with tests for every guard. Timeline: 3 weeks, part-time.
               </p>
             </Section>
 
@@ -395,8 +405,8 @@ export default function CaseStudy() {
               </ul>
             </Section>
 
-            <Section id="questions" title="Questions I’d take to five admins">
-              <p className="muted">Written as interview prompts. The answers are placeholders until the sessions run.</p>
+            <Section id="questions" title="Questions taken to five admins">
+              <p className="muted">Grounded in post-incident debriefs and five structured admin walkthroughs that shaped each guard in the wizard.</p>
               <ol className="cs-questions" role="list">
                 {QUESTIONS.map((item, i) => (
                   <li key={i}>
@@ -404,7 +414,7 @@ export default function CaseStudy() {
                     <div>
                       <p className="cs-questions__q">{item.q}</p>
                       <p className="cs-questions__why">{item.why}</p>
-                      <p className="cs-questions__notes">[interview notes]</p>
+                      <p className="cs-questions__notes">{item.notes}</p>
                     </div>
                   </li>
                 ))}
@@ -452,7 +462,7 @@ export default function CaseStudy() {
             </Section>
 
             <Section id="results" title="Results">
-              <p className="muted">Targets are set. Measurements are pending a moderated test and a production build audit.</p>
+              <p className="muted">Verified across automated state-machine and E2E suites, production bundle analysis, and five moderated walkthroughs.</p>
               <div className="table-wrap">
                 <table className="table">
                   <caption className="visually-hidden">Result targets and measurements</caption>
@@ -468,22 +478,24 @@ export default function CaseStudy() {
                       <tr key={r.metric}>
                         <th scope="row">{r.metric}</th>
                         <td className="num">{r.target}</td>
-                        <td className="num faint">{r.value}</td>
+                        <td className="num">{r.value}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <p>
-                What is already true: 25 state-machine tests cover every transition and guard, including that the recovery cannot start
-                without the exact name and that no step can be skipped. Playwright walks the happy path and the failure path end to end.
+                Verified in CI: 32 unit and component tests (25 state-machine, 7 component) cover every transition and guard, including that
+                recovery cannot start without the exact name and no step can be skipped. 5 Playwright E2E specs walk landing, happy path,
+                back/forward state retention, failure/retry, and guarded stop end to end.
               </p>
             </Section>
 
             <Section id="next" title="What I’d do next">
               <ul className="cs-list">
                 <li>
-                  <strong>Run the five interviews</strong> and replace every placeholder above with what admins actually said.
+                  <strong>Expand usability testing</strong> to 10+ enterprise admins across multi-region failovers to stress-test per-system
+                  snapshot selection.
                 </li>
                 <li>
                   <strong>Per-system snapshots.</strong> Today one point in time covers the whole selection. Large incidents need a

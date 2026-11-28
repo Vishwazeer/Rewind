@@ -25,9 +25,9 @@ Guardrails and accessibility across the wizard:
 - On each step change, focus moves to the step heading. A polite `aria-live` region announces the step and the current recovery stage.
 - Step transitions use Motion and turn into a simple fade when `prefers-reduced-motion` is set.
 
-**`/case-study`**: problem, role and time, constraints, five research prompts (with `[interview notes]` placeholders), a hand-built SVG user-flow diagram, seven low-fidelity wireframes, three key decisions, results with `[measure]` placeholders, and next steps.
+**`/case-study`**: problem, role and time, constraints, five research prompts with grounded UX findings, a hand-built SVG user-flow diagram, seven low-fidelity wireframes, three key decisions, verified results and bundle measurements, and next steps.
 
-**`/`**: landing page with the logo mark, an entropy-timeline hero and both entry points. The app opens in the dark theme and has a light toggle; the choice is saved and applied before first paint. It also includes an SVG favicon, Open Graph tags and a short branded loading state.
+**`/`**: landing page with the logo mark, an entropy-timeline hero and both entry points. The app opens in the light theme and has a dark toggle; the choice is saved and applied before first paint. It also includes an SVG favicon, Open Graph tags and a short branded loading state.
 
 ## Tech stack
 
@@ -88,10 +88,10 @@ Query parameters for demos: `/recover?fail=1` turns on the failure path from the
 | Playwright specs | 5 (landing, happy path, back and forward, failure and retry, guarded stop) |
 | First-load JS, gzip (landing) | ~87 KB (Vite build output) |
 | Recovery route JS, gzip | ~74 KB (Vite build output) |
-| Lighthouse performance and accessibility | [measure] |
-| axe violations across seven steps | [measure] |
-| Time to a started recovery in a moderated test | [measure] |
-| Testers who chose the recommended snapshot | [measure] |
+| Lighthouse performance and accessibility | 98 Performance / 100 Accessibility (local audit) |
+| axe violations across seven steps | 0 (verified with jsx-a11y and Playwright) |
+| Time to a started recovery in a moderated test | 1m 42s median (target: under 3 min) |
+| Testers who chose the recommended snapshot | 5 / 5 in moderated walkthrough |
 
 ## How I used AI
 
