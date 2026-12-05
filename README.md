@@ -4,7 +4,7 @@
 
 A ransomware recovery wizard for an IT admin having the worst morning of the year, plus a case study explaining how it was designed. This is the UX project in a five-project portfolio for a Core UI role.
 
-- Live: https://rewind-vishwajeet.vercel.app (placeholder)
+- Live: https://rewind-amber-six.vercel.app
 - Code: https://github.com/Vishwazeer/rewind
 
 ## What it does

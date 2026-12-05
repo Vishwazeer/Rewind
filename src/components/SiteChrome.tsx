@@ -31,7 +31,7 @@ export function SiteFooter() {
         <span>Rewind is a portfolio project by Vishwajeet. Every system in it is simulated.</span>
         <span className="site-footer__links">
           <a href="https://github.com/Vishwazeer/rewind">Source on GitHub</a>
-          <a href="https://rewind-vishwajeet.vercel.app">Live site</a>
+          <a href="https://rewind-amber-six.vercel.app">Live site</a>
         </span>
       </div>
     </footer>
